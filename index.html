@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Shield – Your Digital Guardian</title>
+  <meta name="description" content="Shadow Shield protects you from fraud links, scam calls, and fake emails using AI-powered security." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════════════════════════════════ SCREEN 1: LANGUAGE -->
+    <div id="screen-language" class="screen active">
+      <div class="bg-particles" id="particles-lang"></div>
+      <div class="center-container">
+        <div class="logo-area">
+          <div class="shield-icon-large pulse-slow">🛡️</div>
+          <h1 class="app-title">SHADOW SHIELD</h1>
+          <p class="app-tagline">Think Before You Click – We Protect</p>
+        </div>
+        <div class="glass-card">
+          <h2 class="card-title">🌍 Select Language</h2>
+          <p class="card-subtitle">Choose your preferred language</p>
+          <div class="language-grid" id="language-grid">
+            <button class="lang-btn active" data-lang="en" onclick="selectLanguage('en', this)">
+              <span class="lang-flag">🇬🇧</span>
+              <span>English</span>
+            </button>
+            <button class="lang-btn" data-lang="hi" onclick="selectLanguage('hi', this)">
+              <span class="lang-flag">🇮🇳</span>
+              <span>हिन्दी</span>
+            </button>
+            <button class="lang-btn" data-lang="mr" onclick="selectLanguage('mr', this)">
+              <span class="lang-flag">🇮🇳</span>
+              <span>मराठी</span>
+            </button>
+            <button class="lang-btn" data-lang="ta" onclick="selectLanguage('ta', this)">
+              <span class="lang-flag">🇮🇳</span>
+              <span>தமிழ்</span>
+            </button>
+            <button class="lang-btn" data-lang="te" onclick="selectLanguage('te', this)">
+              <span class="lang-flag">🇮🇳</span>
+              <span>తెలుగు</span>
+            </button>
+            <button class="lang-btn" data-lang="bn" onclick="selectLanguage('bn', this)">
+              <span class="lang-flag">🇮🇳</span>
+              <span>বাংলা</span>
+            </button>
+          </div>
+          <button class="btn-primary" id="btn-lang-continue" onclick="goToLogin()">
+            <span class="btn-icon">▶</span>
+            <span id="lang-btn-text">Continue</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ SCREEN 2: LOGIN -->
+    <div id="screen-login" class="screen">
+      <div class="bg-particles" id="particles-login"></div>
+      <div class="center-container">
+        <div class="logo-area-sm">
+          <div class="shield-icon-sm">🛡️</div>
+          <span class="app-title-sm">SHADOW SHIELD</span>
+        </div>
+        <div class="glass-card wide-card">
+          <h2 class="card-title" id="login-title">🔐 Create Your Profile</h2>
+          <p class="card-subtitle" id="login-subtitle">Select your user type to personalize protection</p>
+
+          <div class="user-type-grid">
+            <button class="user-type-btn" data-type="student" onclick="selectUserType('student', this)" id="type-student">
+              <span class="user-type-icon">🎓</span>
+              <span class="user-type-label" id="lbl-student">Student</span>
+              <span class="user-type-desc" id="desc-student">Smart protection for learners</span>
+            </button>
+            <button class="user-type-btn" data-type="adult" onclick="selectUserType('adult', this)" id="type-adult">
+              <span class="user-type-icon">👤</span>
+              <span class="user-type-label" id="lbl-adult">Adult</span>
+              <span class="user-type-desc" id="desc-adult">Professional-grade security</span>
+            </button>
+            <button class="user-type-btn" data-type="senior" onclick="selectUserType('senior', this)" id="type-senior">
+              <span class="user-type-icon">👴</span>
+              <span class="user-type-label" id="lbl-senior">Senior Citizen</span>
+              <span class="user-type-desc" id="desc-senior">Extra care & voice alerts</span>
+            </button>
+          </div>
+
+          <div class="divider"><span id="login-divider-text">Login With</span></div>
+
+          <div class="login-methods">
+            <div class="input-group">
+              <span class="input-icon">📱</span>
+              <input type="tel" id="input-phone" class="input-field" placeholder="Phone Number" maxlength="10" oninput="validatePhone(this)" />
+            </div>
+            <div class="or-divider"><span>OR</span></div>
+            <div class="input-group">
+              <span class="input-icon">📧</span>
+              <input type="email" id="input-email" class="input-field" placeholder="Email Address" />
+            </div>
+            <div class="or-divider"><span>OR</span></div>
+            <button class="btn-google" onclick="googleSignIn()">
+              <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <span id="google-btn-text">Sign in with Google</span>
+            </button>
+          </div>
+
+          <button class="btn-primary" id="btn-login" onclick="doLogin()">
+            <span class="btn-icon">🛡️</span>
+            <span id="login-btn-text">Activate Shadow Shield</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ SCREEN 3: DASHBOARD -->
+    <div id="screen-dashboard" class="screen">
+      <div class="bg-particles" id="particles-dash"></div>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <span class="top-shield">🛡️</span>
+          <span class="top-title">Shadow Shield</span>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" id="senior-mode-btn" onclick="toggleSeniorMode()" title="Senior Mode">👴</button>
+          <div class="user-avatar" id="user-avatar">S</div>
+        </div>
+      </header>
+
+      <!-- Senior Mode Banner -->
+      <div class="senior-banner" id="senior-banner" style="display:none;">
+        <span>👴 Senior Citizen Mode: ON – Voice Alerts Enabled</span>
+        <button onclick="toggleSeniorMode()" class="close-banner">✕</button>
+      </div>
+
+      <div class="dashboard-content">
+
+        <!-- Protection Status Card -->
+        <div class="protection-card" id="protection-card">
+          <div class="shield-aura" id="shield-aura"></div>
+          <div class="shield-center" id="shield-center">
+            <div class="main-shield" id="main-shield">🛡️</div>
+            <div class="shield-status" id="shield-status-text">Protection Inactive</div>
+            <div class="shield-subtext" id="shield-subtext">Tap to activate your shield</div>
+          </div>
+          <button class="btn-activate" id="btn-activate" onclick="toggleProtection()">
+            <span id="activate-btn-text">▶ Start Shadow Shield Protection</span>
+          </button>
+        </div>
+
+        <div class="scan-section" id="scan-section" style="display:none;">
+          <h3 class="section-title">📡 Live Monitor Feed <span class="live-badge">● LIVE</span></h3>
+          <p class="monitor-note">Shield is scanning silently. Only fraud alerts are shown.</p>
+          <div class="scan-items">
+            <div class="scan-item" id="scan-row-link">
+              <div class="scan-icon">🔗</div>
+              <div class="scan-info">
+                <div class="scan-name" id="link-label">Link Monitor</div>
+                <div class="scan-url" id="link-url-text">Waiting for new links...</div>
+                <div class="scan-timestamp" id="link-row-time">Not yet scanned</div>
+              </div>
+              <div class="scan-btn-area">
+                <button class="btn-scan safe" onclick="event.stopPropagation(); simulateScan('link','safe')">✅ Demo Safe</button>
+                <button class="btn-scan danger" onclick="event.stopPropagation(); simulateScan('link','danger')">❌ Demo Fraud</button>
+              </div>
+            </div>
+            <div class="scan-item" id="scan-row-email">
+              <div class="scan-icon">📧</div>
+              <div class="scan-info">
+                <div class="scan-name" id="email-label">Email Monitor</div>
+                <div class="scan-url" id="email-sample-text">Waiting for new emails...</div>
+                <div class="scan-timestamp" id="email-row-time">Not yet scanned</div>
+              </div>
+              <div class="scan-btn-area">
+                <button class="btn-scan safe" onclick="event.stopPropagation(); simulateScan('email','safe')">✅ Demo Safe</button>
+                <button class="btn-scan danger" onclick="event.stopPropagation(); simulateScan('email','danger')">❌ Demo Fraud</button>
+              </div>
+            </div>
+            <div class="scan-item" id="scan-row-call">
+              <div class="scan-icon">📞</div>
+              <div class="scan-info">
+                <div class="scan-name" id="call-label">Call Monitor</div>
+                <div class="scan-url" id="call-number-text">Waiting for incoming calls...</div>
+                <div class="scan-timestamp" id="call-row-time">Not yet scanned</div>
+              </div>
+              <div class="scan-btn-area">
+                <button class="btn-scan safe" onclick="event.stopPropagation(); simulateScan('call','safe')">✅ Demo Safe</button>
+                <button class="btn-scan danger" onclick="event.stopPropagation(); simulateScan('call','danger')">❌ Demo Fraud</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+          <h3 class="section-title" id="stats-title">📊 Protection Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-card" id="stat-links">
+              <div class="stat-icon-wrap">🔗</div>
+              <div class="stat-number" id="blocked-links">0</div>
+              <div class="stat-label" id="lbl-blocked-links">Links Blocked</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="bar-links" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card" id="stat-emails">
+              <div class="stat-icon-wrap">📧</div>
+              <div class="stat-number" id="blocked-emails">0</div>
+              <div class="stat-label" id="lbl-blocked-emails">Emails Blocked</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="bar-emails" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card" id="stat-calls">
+              <div class="stat-icon-wrap">📞</div>
+              <div class="stat-number" id="blocked-calls">0</div>
+              <div class="stat-label" id="lbl-blocked-calls">Calls Blocked</div>
+              <div class="stat-bar"><div class="stat-bar-fill" id="bar-calls" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Scam Section -->
+        <div class="report-section">
+          <h3 class="section-title" id="report-title">🚨 Report a Scam</h3>
+          <p class="report-subtitle" id="report-subtitle">Help us protect others – report scams to the Cyber Security Department</p>
+          <div class="report-tabs">
+            <button class="report-tab active" id="rtab-link" onclick="switchReportTab('link', this)" id="rtab-link-btn">🔗 Fake Link</button>
+            <button class="report-tab" id="rtab-email" onclick="switchReportTab('email', this)" id="rtab-email-btn">📧 Fraud Email</button>
+            <button class="report-tab" id="rtab-call" onclick="switchReportTab('call', this)" id="rtab-call-btn">📞 Scam Call</button>
+          </div>
+          <div class="report-form">
+            <input type="text" class="input-field" id="report-input" placeholder="Enter the suspicious link / email / number..." />
+            <textarea class="input-field textarea-field" id="report-desc" placeholder="Describe what happened... (optional)"></textarea>
+            <button class="btn-primary btn-report" id="btn-report" onclick="submitReport()">
+              <span>📤</span>
+              <span id="report-btn-text">Send Report to Cyber Security Dept.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+          <button class="nav-btn active" id="nav-home" onclick="switchTab('home', this)">
+            <span>🏠</span><span class="nav-label" id="nav-lbl-home">Home</span>
+          </button>
+          <button class="nav-btn" id="nav-scan" onclick="switchTab('scan', this)">
+            <span>🔍</span><span class="nav-label" id="nav-lbl-scan">Scan</span>
+          </button>
+          <button class="nav-btn" id="nav-stats" onclick="switchTab('stats', this)">
+            <span>📊</span><span class="nav-label" id="nav-lbl-stats">Stats</span>
+          </button>
+          <button class="nav-btn" id="nav-report" onclick="switchTab('report', this)">
+            <span>🚨</span><span class="nav-label" id="nav-lbl-report">Report</span>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- ═══════════ MODALS ═══════════ -->
+
+  <!-- Warning Modal -->
+  <div class="modal-overlay" id="warning-modal">
+    <div class="modal-box warning-modal-box">
+      <div class="modal-icon-large" id="modal-icon">⚠️</div>
+      <h2 class="modal-title" id="modal-title">Fraud Detected!</h2>
+      <p class="modal-msg" id="modal-msg">This link may be dangerous.</p>
+      <div class="modal-threat-detail" id="modal-threat-detail">
+        <div class="threat-row"><span>🔴 Risk Level:</span><span class="threat-val danger-text" id="threat-risk">HIGH</span></div>
+        <div class="threat-row"><span>🔍 Type:</span><span class="threat-val" id="threat-type">Phishing Link</span></div>
+        <div class="threat-row"><span>🌐 Source:</span><span class="threat-val" id="threat-source">Unknown Domain</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-modal-danger" id="btn-proceed" onclick="proceedAnyway()">
+          <span>⚠️</span><span id="modal-proceed-text">Proceed Anyway</span>
+        </button>
+        <button class="btn-modal-safe" id="btn-block" onclick="blockThreat()">
+          <span>🛡️</span><span id="modal-block-text">Block & Stay Safe</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safe Modal -->
+  <div class="modal-overlay" id="safe-modal">
+    <div class="modal-box safe-modal-box">
+      <div class="modal-icon-large">✅</div>
+      <h2 class="modal-title" id="safe-modal-title">All Clear!</h2>
+      <p class="modal-msg" id="safe-modal-msg">This link is safe to open.</p>
+      <div class="safe-shield-anim">🛡️</div>
+      <p class="safe-confirmed-text" id="safe-confirm-text">You are protected by Shadow Shield</p>
+      <button class="btn-modal-safe" onclick="closeSafeModal()">
+        <span>✅</span><span>Continue Safely</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Protected Modal -->
+  <div class="modal-overlay" id="protected-modal">
+    <div class="modal-box protected-modal-box">
+      <div class="modal-icon-large spin-shield">🛡️</div>
+      <h2 class="modal-title" id="protected-title">You Are Protected!</h2>
+      <p class="modal-msg" id="protected-msg">Shadow Shield blocked the threat. Your device is safe.</p>
+      <button class="btn-modal-safe" onclick="closeProtectedModal()"><span>✅</span><span>OK, Thanks!</span></button>
+    </div>
+  </div>
+
+  <!-- Report Success Modal -->
+  <div class="modal-overlay" id="report-modal">
+    <div class="modal-box safe-modal-box">
+      <div class="modal-icon-large">📤</div>
+      <h2 class="modal-title">Report Sent!</h2>
+      <p class="modal-msg" id="report-modal-msg">Your scam report has been sent to the Government Cyber Security Department. Thank you for helping protect others!</p>
+      <button class="btn-modal-safe" onclick="closeModal('report-modal')"><span>✅</span><span>Done</span></button>
+    </div>
+  </div>
+
+  <!-- Scanning Overlay removed: background scanning is now silent -->
+
+
+  <script src="app.js"></script>
+</body>
+</html>
